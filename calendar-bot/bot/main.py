@@ -26,15 +26,16 @@ async def main() -> None:
     logging.basicConfig(level=logging.INFO)
     logging.getLogger("httpx").setLevel(logging.WARNING)  # httpx logs URLs incl. the bot token
     s: Settings = get_settings()
-    if not s.allowed_ids:
-        raise SystemExit("ALLOWED_USER_IDS is empty - the bot would ignore everyone. Fill in .env")
-    if not (s.anthropic_api_key and s.token_encryption_key):
-        raise SystemExit("Set ANTHROPIC_API_KEY and run `python -m scripts.authorize` first.")
-    creds = load_credentials(s.google_token_file, s.token_encryption_key)
-    parser = EventParser(AsyncAnthropic(api_key=s.anthropic_api_key), s.anthropic_model, s.tz, s.default_duration_min)
-    dp = build_dispatcher(
-        s.allowed_ids, parser=parser, drafts=DraftStore(), calendar=CalendarClient(creds, s.timezone)
-    )
+    ready = bool(s.allowed_ids and s.anthropic_api_key and s.token_encryption_key)
+    if not ready:
+        logging.warning("SETUP MODE: only /whoami works. Fill ALLOWED_USER_IDS, ANTHROPIC_API_KEY and run scripts.authorize.")
+        dp = build_dispatcher(frozenset(), drafts=DraftStore(), parser=None, calendar=None)
+    else:
+        creds = load_credentials(s.google_token_file, s.token_encryption_key)
+        parser = EventParser(AsyncAnthropic(api_key=s.anthropic_api_key), s.anthropic_model, s.tz, s.default_duration_min)
+        dp = build_dispatcher(
+            s.allowed_ids, parser=parser, drafts=DraftStore(), calendar=CalendarClient(creds, s.timezone)
+        )
     await dp.start_polling(Bot(s.telegram_bot_token))
 
 
