@@ -1,2 +1,6 @@
 aiogram>=3.13,<4
 pydantic-settings>=2.5
+anthropic>=0.40
+google-api-python-client>=2.140
+google-auth-oauthlib>=1.2
+cryptography>=43

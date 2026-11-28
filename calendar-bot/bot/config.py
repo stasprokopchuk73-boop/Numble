@@ -10,14 +10,18 @@ class Settings(BaseSettings):
 
     telegram_bot_token: str
     allowed_user_ids: str = ""
-    timezone: str = "Europe/Kyiv"
+    anthropic_api_key: str = ""
+    anthropic_model: str = "claude-haiku-5-5"
+    timezone: str = "Europe/Warsaw"
     default_duration_min: int = 60
-    language: str = "uk"
+    token_encryption_key: str = ""
+    google_client_secret_file: str = "data/client_secret.json"
+    google_token_file: str = "data/token.enc"
 
     @field_validator("timezone")
     @classmethod
     def _valid_tz(cls, v: str) -> str:
-        ZoneInfo(v)  # кине помилку, якщо часовий пояс невідомий
+        ZoneInfo(v)
         return v
 
     @property

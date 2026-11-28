@@ -2,14 +2,19 @@ import asyncio
 import logging
 
 from aiogram import Bot, Dispatcher
+from anthropic import AsyncAnthropic
 
-from .config import get_settings
-from .handlers import router
+from .calendar_client import CalendarClient
+from .config import Settings, get_settings
+from .drafts import DraftStore
+from .google_auth import load_credentials
 from .middleware import WhitelistMiddleware
+from .handlers import router
+from .parser import EventParser
 
 
-def build_dispatcher(allowed_ids: frozenset[int]) -> Dispatcher:
-    dp = Dispatcher()
+def build_dispatcher(allowed_ids: frozenset[int], **deps) -> Dispatcher:
+    dp = Dispatcher(**deps)
     wl = WhitelistMiddleware(allowed_ids)
     dp.message.outer_middleware(wl)
     dp.callback_query.outer_middleware(wl)
@@ -19,12 +24,18 @@ def build_dispatcher(allowed_ids: frozenset[int]) -> Dispatcher:
 
 async def main() -> None:
     logging.basicConfig(level=logging.INFO)
-    s = get_settings()
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # httpx logs URLs incl. the bot token
+    s: Settings = get_settings()
     if not s.allowed_ids:
-        raise SystemExit("ALLOWED_USER_IDS порожній — бот нікого не пустить. Заповни .env")
-    bot = Bot(s.telegram_bot_token)
-    dp = build_dispatcher(s.allowed_ids)
-    await dp.start_polling(bot)
+        raise SystemExit("ALLOWED_USER_IDS is empty - the bot would ignore everyone. Fill in .env")
+    if not (s.anthropic_api_key and s.token_encryption_key):
+        raise SystemExit("Set ANTHROPIC_API_KEY and run `python -m scripts.authorize` first.")
+    creds = load_credentials(s.google_token_file, s.token_encryption_key)
+    parser = EventParser(AsyncAnthropic(api_key=s.anthropic_api_key), s.anthropic_model, s.tz, s.default_duration_min)
+    dp = build_dispatcher(
+        s.allowed_ids, parser=parser, drafts=DraftStore(), calendar=CalendarClient(creds, s.timezone)
+    )
+    await dp.start_polling(Bot(s.telegram_bot_token))
 
 
 if __name__ == "__main__":
