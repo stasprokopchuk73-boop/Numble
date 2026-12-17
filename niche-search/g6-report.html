@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G6: 7 ніш для швидкого старту</title>
+<meta name="claude:search" content="Business niche analysis for Stas. Seven service niches with $85k revenue math, stacking strategy, fast validation approach. Ukrainian language report with comparison table, revenue projections, and action plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Palette: deep navy + warm amber accent, clean professional feel */
+:root {
+  --bg: #f8f7f4;
+  --bg-card: #ffffff;
+  --bg-highlight: #fef9eb;
+  --text: #1a1a2e;
+  --text-secondary: #5a5a72;
+  --accent: #d4860b;
+  --accent-light: #f5dca8;
+  --green: #1a7a4c;
+  --green-light: #e3f5ec;
+  --red: #c0392b;
+  --red-light: #fde8e6;
+  --yellow: #d4860b;
+  --yellow-light: #fef3d6;
+  --border: #e5e3de;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111118;
+    --bg-card: #1a1a24;
+    --bg-highlight: #272318;
+    --text: #e8e6e1;
+    --text-secondary: #9a98a5;
+    --accent: #e9a832;
+    --accent-light: #3d3018;
+    --green: #3dba7a;
+    --green-light: #132a1e;
+    --red: #e55a4f;
+    --red-light: #2d1614;
+    --yellow: #e9a832;
+    --yellow-light: #2d2512;
+    --border: #2a2a38;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111118;
+  --bg-card: #1a1a24;
+  --bg-highlight: #272318;
+  --text: #e8e6e1;
+  --text-secondary: #9a98a5;
+  --accent: #e9a832;
+  --accent-light: #3d3018;
+  --green: #3dba7a;
+  --green-light: #132a1e;
+  --red: #e55a4f;
+  --red-light: #2d1614;
+  --yellow: #e9a832;
+  --yellow-light: #2d2512;
+  --border: #2a2a38;
+  color-scheme: dark;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 24px 16px 80px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 48px;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+p { margin-bottom: 12px; }
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 32px;
+}
+
+/* Verdict banner */
+.verdict {
+  background: var(--bg-highlight);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 32px;
+}
+.verdict strong { color: var(--accent); }
+
+/* Summary table */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 32px;
+}
+.summary-table th {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.summary-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.summary-table tr:last-child td { border-bottom: none; }
+.summary-table .name { font-weight: 600; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-star {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+/* Niche cards */
+.niche-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.niche-card.featured {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.niche-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.niche-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.niche-card.featured .niche-num {
+  background: var(--accent);
+  color: #fff;
+}
+.niche-title { font-size: 1.1rem; font-weight: 600; flex: 1; min-width: 200px; }
+
+.niche-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) {
+  .niche-grid { grid-template-columns: 1fr; }
+}
+.niche-field label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.niche-field .val {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.niche-field .val strong {
+  font-weight: 600;
+}
+
+.price-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.price-item {
+  display: flex;
+  flex-direction: column;
+}
+.price-item .amount {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--accent);
+}
+.price-item .label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Revenue projection mini-bar */
+.projection {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.proj-scenarios {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.proj-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.proj-item .num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.proj-item .lbl {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Test plan */
+.test-plan {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+.test-plan ol {
+  padding-left: 20px;
+  font-size: 0.85rem;
+}
+.test-plan li { margin-bottom: 4px; }
+.test-plan li::marker { color: var(--accent); font-weight: 600; }
+
+/* Stack strategy */
+.stack-step {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.stack-week {
+  flex-shrink: 0;
+  width: 72px;
+  padding: 6px 0;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.stack-body { flex: 1; }
+.stack-body h3 { font-size: 0.95rem; margin-bottom: 4px; }
+.stack-body p { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0; }
+
+/* Revenue table */
+.rev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  margin: 16px 0;
+}
+.rev-table th {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 2px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.rev-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.rev-table td:last-child { font-weight: 600; }
+.rev-table tr:last-child td { border-bottom: none; }
+.rev-table .total-row td {
+  border-top: 2px solid var(--accent);
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: none;
+}
+
+/* Action section */
+.action-box {
+  background: var(--green-light);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 32px;
+}
+.action-box h2 { margin-top: 0; color: var(--green); }
+.action-box ol {
+  padding-left: 20px;
+}
+.action-box li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+.action-box li::marker { color: var(--green); font-weight: 700; }
+
+/* Collapsible details */
+details { margin-top: 12px; }
+details summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { text-decoration: underline; }
+details[open] summary { margin-bottom: 8px; }
+
+/* Assumptions */
+.assumptions {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: 8px;
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<h1>G6: 7 ніш для швидкого старту</h1>
+<p class="subtitle">Оборот $85k до 31.08.2027 &middot; з дому &middot; укр ФОП &middot; $100 на тест &middot; 3 год/день</p>
+
+<div class="verdict">
+  <strong>Чесний вердикт:</strong> жодна окрема ніша не дає $85k при 3 год/день. Але <strong>стек</strong> (лендінги &rarr; допродаж реклами і контенту &rarr; повний пакет мікро-агенції) дає <strong>~$77k базовий, ~$95k оптимістичний</strong>. Деталі нижче.
+</div>
+
+<h2>Порівняння ніш</h2>
+
+<div style="overflow-x: auto">
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Ніша</th>
+      <th>Базовий прогноз</th>
+      <th>Перші ₴</th>
+      <th>Чек</th>
+      <th>Ретейнер</th>
+      <th>Роль</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1</strong></td>
+      <td class="name">Мікро-агенція (сайт + таргет + контент)</td>
+      <td><span class="badge badge-green">~$76k</span></td>
+      <td>7-14 дн</td>
+      <td>$2,000 + $750/міс</td>
+      <td><span class="badge badge-green">Так</span></td>
+      <td><span class="badge badge-star">ОСНОВНА</span></td>
+    </tr>
+    <tr>
+      <td><strong>2</strong></td>
+      <td class="name">AI-автоматизація для бізнесу</td>
+      <td><span class="badge badge-yellow">~$50k</span></td>
+      <td>10-14 дн</td>
+      <td>$1,500 + $400/міс</td>
+      <td><span class="badge badge-green">Так</span></td>
+      <td>Допосіл до №1</td>
+    </tr>
+    <tr>
+      <td><strong>3</strong></td>
+      <td class="name">Вайб-кодінг застосунків (MVP)</td>
+      <td><span class="badge badge-green">~$76k</span></td>
+      <td>14-21 дн</td>
+      <td>$3,000-5,000</td>
+      <td><span class="badge badge-yellow">Слабкий</span></td>
+      <td>Альтернативна</td>
+    </tr>
+    <tr>
+      <td><strong>4</strong></td>
+      <td class="name">Лендінги + воронки</td>
+      <td><span class="badge badge-yellow">~$61k</span></td>
+      <td>3-5 дн</td>
+      <td>$400-1,200</td>
+      <td><span class="badge badge-red">Ні</span></td>
+      <td><span class="badge badge-star">СТАРТ</span></td>
+    </tr>
+    <tr>
+      <td><strong>5</strong></td>
+      <td class="name">Контент-пакет (рілси + тексти)</td>
+      <td><span class="badge badge-red">~$40k</span></td>
+      <td>5-7 дн</td>
+      <td>$500-1,200/міс</td>
+      <td><span class="badge badge-green">Так</span></td>
+      <td>Допосіл до №1</td>
+    </tr>
+    <tr>
+      <td><strong>6</strong></td>
+      <td class="name">Цифровий старт для укр у Польщі</td>
+      <td><span class="badge badge-yellow">~$50k</span></td>
+      <td>5-7 дн</td>
+      <td>$700-1,500</td>
+      <td><span class="badge badge-yellow">Слабкий</span></td>
+      <td>Перші кейси</td>
+    </tr>
+    <tr>
+      <td><strong>7</strong></td>
+      <td class="name">Управління рекламою (FB/IG)</td>
+      <td><span class="badge badge-red">~$39k</span></td>
+      <td>7-14 дн</td>
+      <td>$500-1,000/міс</td>
+      <td><span class="badge badge-green">Так</span></td>
+      <td>Допосіл до №1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- === NICHE CARDS === -->
+
+<h2>Деталі по кожній ніші</h2>
+
+<!-- NICHE 1 -->
+<div class="niche-card featured">
+  <div class="niche-header">
+    <div class="niche-num">1</div>
+    <div class="niche-title">Мікро-агенція &laquo;під ключ&raquo;</div>
+    <span class="badge badge-star">ОСНОВНА</span>
+  </div>
+
+  <div class="niche-grid">
+    <div class="niche-field">
+      <label>Що продаєш</label>
+      <div class="val">Повний запуск бізнесу в онлайн: <strong>сайт</strong> (вайб-кодінг) + <strong>тексти</strong> (копірайтинг) + <strong>реклама</strong> (FB/IG ads) + <strong>контент</strong> щомісяця</div>
+    </div>
+    <div class="niche-field">
+      <label>Кому</label>
+      <div class="val">Малий бізнес без онлайну або з жахливим сайтом: бʼюті, стоматології, ремонт, мовні школи. <strong>PL або UA.</strong></div>
+    </div>
+  </div>
+
+  <div class="price-row">
+    <div class="price-item">
+      <span class="amount">$1,500–3,000</span>
+      <span class="label">запуск (сайт + тексти + реклама)</span>
+    </div>
+    <div class="price-item">
+      <span class="amount">$600–1,200/міс</span>
+      <span class="label">ведення (реклама + контент + звіт)</span>
+    </div>
+  </div>
+
+  <details>
+    <summary>Тест за $100 і 7 днів</summary>
+    <div class="test-plan">
+      <ol>
+        <li><strong>Дні 1-2:</strong> демо-пакет для 1 вертикалі (стоматологія): лендінг + 3 пости + мокап кампанії</li>
+        <li><strong>День 3:</strong> власний лендінг &laquo;Вивожу бізнес в онлайн за 7 днів &mdash; від $1,500&raquo;</li>
+        <li><strong>Дні 4-7:</strong> $50 FB ads + 20 холодних DM/день через Google Maps (бізнеси без сайту)</li>
+      </ol>
+      <p style="margin-top:8px;margin-bottom:0;font-size:0.85rem"><strong>Успіх тесту:</strong> 3+ заявки з $100 реклами</p>
+    </div>
+  </details>
+
+  <div class="projection">
+    <h3>Прогноз обороту</h3>
+    <div class="proj-scenarios">
+      <div class="proj-item"><span class="num" style="color:var(--red)">$38k</span><span class="lbl">песимістичний</span></div>
+      <div class="proj-item"><span class="num" style="color:var(--accent)">$76k</span><span class="lbl">базовий</span></div>
+      <div class="proj-item"><span class="num" style="color:var(--green)">$95k</span><span class="lbl">оптимістичний</span></div>
+    </div>
+    <div class="assumptions">Припущення: конверсія аутрічу 2-3%, утримання ретейнерів ~85%, 60% переходять на ретейнер. Усе не підтверджено.</div>
+  </div>
+</div>
+
+<!-- NICHE 2 -->
+<div class="niche-card">
+  <div class="niche-header">
+    <div class="niche-num">2</div>
+    <div class="niche-title">AI-автоматизація для бізнесу</div>
+    <span class="badge badge-yellow">допосіл</span>
+  </div>
+  <div class="niche-grid">
+    <div class="niche-field">
+      <label>Що</label>
+      <div class="val">AI-чатбот на сайт + Telegram/WhatsApp бот + автовідповіді + збір лідів. Claude API / Chatbase / Tidio + кастомний код.</div>
+    </div>
+    <div class="niche-field">
+      <label>Кому</label>
+      <div class="val">E-commerce, клініки, агенції нерухомості, онлайн-курси &mdash; будь-хто з >50 запитів/день.</div>
+    </div>
+  </div>
+  <div class="price-row">
+    <div class="price-item"><span class="amount">$1,000–3,000</span><span class="label">встановлення</span></div>
+    <div class="price-item"><span class="amount">$300–600/міс</span><span class="label">підтримка</span></div>
+  </div>
+  <div class="projection">
+    <div class="proj-scenarios">
+      <div class="proj-item"><span class="num" style="color:var(--accent)">~$50k</span><span class="lbl">базовий (окремо)</span></div>
+    </div>
+    <p style="font-size:0.85rem;margin-top:8px;margin-bottom:0">Вужча ніша, довший цикл продажу. Найкраще працює як <strong>допосіл до ніші №1</strong>, а не окремий бізнес.</p>
+  </div>
+</div>
+
+<!-- NICHE 3 -->
+<div class="niche-card">
+  <div class="niche-header">
+    <div class="niche-num">3</div>
+    <div class="niche-title">Вайб-кодінг застосунків на замовлення</div>
+    <span class="badge badge-green">альтернативна</span>
+  </div>
+  <div class="niche-grid">
+    <div class="niche-field">
+      <label>Що</label>
+      <div class="val">Кастомні веб-застосунки через Claude: MVP для стартапів, дашборди, CRM, калькулятори, клієнтські портали. <strong>Не лендінг &mdash; функціональний софт.</strong></div>
+    </div>
+    <div class="niche-field">
+      <label>Кому</label>
+      <div class="val">Стартапи (MVP за $2-5k замість агенції). Малий бізнес з потребою у внутрішньому інструменті. Агенції (кастомні віджети).</div>
+    </div>
+  </div>
+  <div class="price-row">
+    <div class="price-item"><span class="amount">$2,000–5,000</span><span class="label">MVP / застосунок</span></div>
+    <div class="price-item"><span class="amount">$5,000–10,000</span><span class="label">складний проєкт</span></div>
+    <div class="price-item"><span class="amount">$200–500/міс</span><span class="label">підтримка</span></div>
+  </div>
+  <div class="projection">
+    <div class="proj-scenarios">
+      <div class="proj-item"><span class="num" style="color:var(--accent)">~$76k</span><span class="lbl">базовий</span></div>
+    </div>
+    <p style="font-size:0.85rem;margin-top:8px;margin-bottom:0">Найвищий чек, але <strong>нестабільний потік замовлень</strong>. Потрібен англомовний ринок (Upwork, IndieHackers).</p>
+  </div>
+</div>
+
+<!-- NICHE 4 -->
+<div class="niche-card">
+  <div class="niche-header">
+    <div class="niche-num">4</div>
+    <div class="niche-title">Лендінги + воронки під ключ</div>
+    <span class="badge badge-star">СТАРТ ТУТ</span>
+  </div>
+  <div class="niche-grid">
+    <div class="niche-field">
+      <label>Що</label>
+      <div class="val">Лендінги (2-4 год роботи через Claude) і воронки (лендінг + email-серія + thank you page + пікселі).</div>
+    </div>
+    <div class="niche-field">
+      <label>Кому</label>
+      <div class="val">Будь-який малий бізнес або онлайн-підприємець. PL, UA, EN &mdash; три ринки.</div>
+    </div>
+  </div>
+  <div class="price-row">
+    <div class="price-item"><span class="amount">$300–600</span><span class="label">лендінг</span></div>
+    <div class="price-item"><span class="amount">$600–1,200</span><span class="label">воронка</span></div>
+    <div class="price-item"><span class="amount">$1,000–2,000</span><span class="label">пакет 3 лендінги</span></div>
+  </div>
+  <details>
+    <summary>Тест за $100 і 3 дні</summary>
+    <div class="test-plan">
+      <ol>
+        <li><strong>День 1:</strong> 3 демо-лендінги (перукарня PL, курс UA, SaaS EN)</li>
+        <li><strong>День 2:</strong> власний лендінг &laquo;Лендінг за 48 годин &mdash; від $300&raquo;</li>
+        <li><strong>День 3:</strong> $100 FB ads + 50 холодних DM бізнесам з поганими сайтами</li>
+      </ol>
+    </div>
+  </details>
+  <div class="projection">
+    <div class="proj-scenarios">
+      <div class="proj-item"><span class="num" style="color:var(--accent)">~$61k</span><span class="lbl">базовий (окремо)</span></div>
+    </div>
+    <p style="font-size:0.85rem;margin-top:8px;margin-bottom:0"><strong>Найшвидший старт</strong> (перші гроші за 3-5 днів). Природний вхід у мікро-агенцію: зробив лендінг &rarr; допродав рекламу і контент.</p>
+  </div>
+</div>
+
+<!-- NICHE 5 -->
+<div class="niche-card">
+  <div class="niche-header">
+    <div class="niche-num">5</div>
+    <div class="niche-title">Контент-пакет: рілси + копірайтинг</div>
+    <span class="badge badge-yellow">допосіл</span>
+  </div>
+  <div class="niche-grid">
+    <div class="niche-field">
+      <label>Що</label>
+      <div class="val">10-20 рілсів/міс + тексти для соцмереж і email. Монтаж з AI (CapCut, Descript), тексти з Claude.</div>
+    </div>
+    <div class="niche-field">
+      <label>Кому</label>
+      <div class="val">Бʼюті, фітнес, e-commerce, ресторани, коучі &mdash; хто знає, що потрібен контент, але не має людини.</div>
+    </div>
+  </div>
+  <div class="price-row">
+    <div class="price-item"><span class="amount">$300–600/міс</span><span class="label">базовий</span></div>
+    <div class="price-item"><span class="amount">$600–1,200/міс</span><span class="label">про</span></div>
+  </div>
+  <div class="projection">
+    <div class="proj-scenarios">
+      <div class="proj-item"><span class="num" style="color:var(--red)">~$40k</span><span class="lbl">базовий (окремо)</span></div>
+    </div>
+    <p style="font-size:0.85rem;margin-top:8px;margin-bottom:0">Чек занизький для $85k окремо. Як допосіл до ніші №1 &mdash; додає $15-25k.</p>
+  </div>
+</div>
+
+<!-- NICHE 6 -->
+<div class="niche-card">
+  <div class="niche-header">
+    <div class="niche-num">6</div>
+    <div class="niche-title">Цифровий старт для укр підприємців у Польщі</div>
+  </div>
+  <div class="niche-grid">
+    <div class="niche-field">
+      <label>Що</label>
+      <div class="val">Повний пакет: сайт + Google Maps + Facebook + тексти PL/UA для українця, що відкриває JDG.</div>
+    </div>
+    <div class="niche-field">
+      <label>Кому</label>
+      <div class="val">Українці в Польщі: перукарні, клінінг, ремонт, таксі. Десятки тисяч щороку.</div>
+    </div>
+  </div>
+  <div class="price-row">
+    <div class="price-item"><span class="amount">$300–600</span><span class="label">старт</span></div>
+    <div class="price-item"><span class="amount">$800–1,500</span><span class="label">повний</span></div>
+  </div>
+  <div class="projection">
+    <div class="proj-scenarios">
+      <div class="proj-item"><span class="num" style="color:var(--accent)">~$50k</span><span class="lbl">базовий</span></div>
+    </div>
+    <p style="font-size:0.85rem;margin-top:8px;margin-bottom:0">Аудиторія звична до нижчих цін, конкурентний ринок. Добре для <strong>перших кейсів</strong>.</p>
+  </div>
+</div>
+
+<!-- NICHE 7 -->
+<div class="niche-card">
+  <div class="niche-header">
+    <div class="niche-num">7</div>
+    <div class="niche-title">Управління рекламою (FB/IG/Google)</div>
+    <span class="badge badge-yellow">допосіл</span>
+  </div>
+  <div class="niche-grid">
+    <div class="niche-field">
+      <label>Що</label>
+      <div class="val">Налаштування і ведення платної реклами. Клієнт платить тобі за управління + сам оплачує бюджет.</div>
+    </div>
+    <div class="niche-field">
+      <label>Кому</label>
+      <div class="val">Локальний бізнес у Польщі або онлайн-бізнес в Україні.</div>
+    </div>
+  </div>
+  <div class="price-row">
+    <div class="price-item"><span class="amount">$400–1,000/міс</span><span class="label">управління</span></div>
+    <div class="price-item"><span class="amount">$300–500</span><span class="label">встановлення</span></div>
+  </div>
+  <div class="projection">
+    <div class="proj-scenarios">
+      <div class="proj-item"><span class="num" style="color:var(--red)">~$39k</span><span class="lbl">базовий (окремо)</span></div>
+    </div>
+    <p style="font-size:0.85rem;margin-top:8px;margin-bottom:0">Компаундиться, але повільний старт. Як частина мікро-агенції &mdash; додає $20-30k.</p>
+  </div>
+</div>
+
+<!-- === STACK STRATEGY === -->
+
+<h2>Рекомендована стратегія: СТЕК</h2>
+
+<p>Старт з лендінгів (найшвидше) &rarr; допродаж &rarr; повний пакет мікро-агенції. Ретейнери компаундяться.</p>
+
+<div class="stack-step">
+  <div class="stack-week">Тижні<br>1-2</div>
+  <div class="stack-body">
+    <h3>Старт з лендінгів</h3>
+    <p>Лендінг-портфоліо + $50 реклами + 20 холодних DM/день. Ціль: 2-3 клієнти на лендінги ($400-600). Кейси + перші гроші за 7 днів.</p>
+  </div>
+</div>
+
+<div class="stack-step">
+  <div class="stack-week">Тижні<br>3-4</div>
+  <div class="stack-body">
+    <h3>Допродаж &rarr; ретейнер</h3>
+    <p>Клієнтам з лендінгом: &laquo;Хочете клієнтів на сайт? Реклама &mdash; $500/міс&raquo;. Або контент $400/міс. Перетворюєш одноразового на щомісячного.</p>
+  </div>
+</div>
+
+<div class="stack-step">
+  <div class="stack-week">Місяці<br>2-3</div>
+  <div class="stack-body">
+    <h3>Повний пакет мікро-агенції</h3>
+    <p>Новим клієнтам: сайт + реклама + контент = $2,000 + $750/міс. Старим &mdash; допродаж. Компаундинг ретейнерів.</p>
+  </div>
+</div>
+
+<div class="stack-step">
+  <div class="stack-week">Місяці<br>4-8</div>
+  <div class="stack-body">
+    <h3>Масштабування</h3>
+    <p>10+ ретейнерів &times; $750 = $7,500/міс. Нові проєкти 2-3/міс &times; $2,000. Разом: $11-13k/міс. Делегуєш контент фрілансеру за $100-200/міс.</p>
+  </div>
+</div>
+
+<h3>Прогноз доходу (стек)</h3>
+
+<div style="overflow-x:auto">
+<table class="rev-table">
+  <thead>
+    <tr><th>Місяць</th><th>Проєкти</th><th>Ретейнери</th><th>Разом</th><th>Кумулятивно</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Груд 26</td><td>$1,200</td><td>$0</td><td>$1,200</td><td>$1,200</td></tr>
+    <tr><td>Січ 27</td><td>$4,000</td><td>$500</td><td>$4,500</td><td>$5,700</td></tr>
+    <tr><td>Лют</td><td>$5,000</td><td>$1,500</td><td>$6,500</td><td>$12,200</td></tr>
+    <tr><td>Бер</td><td>$5,000</td><td>$3,000</td><td>$8,000</td><td>$20,200</td></tr>
+    <tr><td>Кві</td><td>$5,000</td><td>$4,500</td><td>$9,500</td><td>$29,700</td></tr>
+    <tr><td>Тра</td><td>$4,000</td><td>$6,000</td><td>$10,000</td><td>$39,700</td></tr>
+    <tr><td>Чер</td><td>$4,000</td><td>$7,500</td><td>$11,500</td><td>$51,200</td></tr>
+    <tr><td>Лип</td><td>$4,000</td><td>$8,500</td><td>$12,500</td><td>$63,700</td></tr>
+    <tr><td>Сер</td><td>$4,000</td><td>$9,500</td><td>$13,500</td><td>$77,200</td></tr>
+    <tr class="total-row"><td></td><td></td><td></td><td></td><td>~$77,200</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="proj-scenarios" style="margin-top:16px">
+  <div class="proj-item"><span class="num" style="color:var(--red)">$42k</span><span class="lbl">песимістичний</span></div>
+  <div class="proj-item"><span class="num" style="color:var(--accent)">$77k</span><span class="lbl">базовий</span></div>
+  <div class="proj-item"><span class="num" style="color:var(--green)">$95k</span><span class="lbl">оптимістичний</span></div>
+</div>
+
+<p style="font-size:0.85rem;color:var(--text-secondary);margin-top:12px">Щоб базовий дотягнув до $85k: або чеки $2,500+ за проєкт, або більше ніж 3 год/день у перші 2-3 місяці.</p>
+
+<div class="action-box">
+  <h2>Перший крок &mdash; сьогодні</h2>
+  <ol>
+    <li>Обери 1 вертикаль (стоматології PL, бʼюті-салони, мовні школи)</li>
+    <li>За 2-3 год зроби через Claude: 1 демо-лендінг для вертикалі + свій лендінг-портфоліо</li>
+    <li>Знайди 20 бізнесів вертикалі через Google Maps без сайту або з поганим</li>
+    <li>Завтра: напиши їм 20 холодних DM з мокапом нового сайту</li>
+    <li>Паралельно: запусти FB ads на $50</li>
+  </ol>
+</div>
+
+</body>
+</html>
